@@ -15,12 +15,16 @@ import ShoppingCart from '@/components/ShoppingCart.jsx';
 import { useCart } from '@/hooks/useCart.jsx';
 import { toast } from 'sonner';
 import { formatCurrency } from '@/api/EcommerceApi';
+import { useOrders } from '@/hooks/useOrders.jsx';
+import { useAuth } from '@/contexts/AuthContext.jsx';
 
 const CheckoutPage = () => {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [saveCard, setSaveCard] = useState(false);
   const [loading, setLoading] = useState(false);
-  const { cartItems, getCartTotalInCents } = useCart();
+  const { cartItems, getCartTotalInCents, clearCart } = useCart();
+  const { createOrder } = useOrders();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   const subtotal = getCartTotalInCents() / 100;
@@ -31,11 +35,36 @@ const CheckoutPage = () => {
     e.preventDefault();
     setLoading(true);
 
-    // Simulate payment processing
+    if (cartItems.length === 0) {
+      toast.error('Your cart is empty');
+      navigate('/menu');
+      setLoading(false);
+      return;
+    }
+
     await new Promise(resolve => setTimeout(resolve, 1500));
 
+    const order = createOrder({
+      pickupLocation: {
+        name: user?.pickupLocation || 'Main Campus Kiosk',
+        address: '123 University Ave, Building A',
+        kiosk: 'Kiosk #3',
+      },
+      items: cartItems.map((item) => ({
+        id: item.variant.id,
+        name: item.product.title,
+        customization: item.variant.title,
+        quantity: item.quantity,
+        priceInCents: item.variant.sale_price_in_cents ?? item.variant.price_in_cents,
+        image: item.product.image,
+      })),
+      subtotalInCents: getCartTotalInCents(),
+      serviceFeeInCents: Math.round(serviceFee * 100),
+      totalInCents: Math.round(total * 100),
+    });
+    clearCart();
     toast.success('Payment confirmed');
-    navigate('/orders/CAF-8821');
+    navigate(`/orders/${order.id}`);
     setLoading(false);
   };
 

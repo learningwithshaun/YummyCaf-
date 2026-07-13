@@ -5,6 +5,7 @@ import { useTheme } from 'next-themes';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/hooks/useCart.jsx';
 import { useAuth } from '@/contexts/AuthContext.jsx';
+import yummyCafeLogo from '@/assets/yummycafe_logo.svg';
 
 const Header = ({ onCartOpen }) => {
   const { theme, setTheme } = useTheme();
@@ -17,7 +18,7 @@ const Header = ({ onCartOpen }) => {
 
   const navLinks = [
     { path: '/menu', label: 'Menu' },
-    { path: '/orders/CAF-8821', label: 'Orders' },
+    { path: '/orders', label: 'Orders' },
     { path: '/allergens', label: 'Allergens' }
   ];
 
@@ -27,11 +28,8 @@ const Header = ({ onCartOpen }) => {
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link to="/" className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-lg">C</span>
-            </div>
-            <span className="font-bold text-xl">Cyngatha Fresh</span>
+          <Link to="/" className="flex items-center" aria-label="Yummy Cafe home">
+            <img src={yummyCafeLogo} alt="Yummy Cafe" className="h-12 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}

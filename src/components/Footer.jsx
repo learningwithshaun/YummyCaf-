@@ -42,7 +42,7 @@ const Footer = () => {
         </div>
 
         <div className="mt-8 pt-8 border-t border-border text-center text-sm">
-          <p>&copy; 2026 Cyngatha Fresh. All rights reserved.</p>
+          <p>&copy; 2026 Yummy Café. All rights reserved.</p>
         </div>
       </div>
     </footer>

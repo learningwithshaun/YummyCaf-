@@ -105,7 +105,7 @@ const HomePage = () => {
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </Link>
-                <Link to="/allergens">
+                <Link to="/menu">
                   <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm border-white/20 text-white hover:bg-white/20 text-lg px-8 py-6">
                     View Menu
                   </Button>

@@ -61,11 +61,20 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('cyngatha_user');
   };
 
+  const updateUser = (updates) => {
+    setUser((currentUser) => {
+      const updatedUser = { ...currentUser, ...updates };
+      localStorage.setItem('cyngatha_user', JSON.stringify(updatedUser));
+      return updatedUser;
+    });
+  };
+
   const value = {
     user,
     login,
     signup,
     logout,
+    updateUser,
     isAuthenticated: !!user,
     loading
   };

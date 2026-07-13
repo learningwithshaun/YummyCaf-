@@ -8,7 +8,7 @@ const BottomNav = () => {
   const navItems = [
     { path: '/', icon: Home, label: 'Home' },
     { path: '/menu', icon: UtensilsCrossed, label: 'Menu' },
-    { path: '/orders/CAF-8821', icon: ShoppingBag, label: 'Orders' },
+    { path: '/orders', icon: ShoppingBag, label: 'Orders' },
     { path: '/profile', icon: User, label: 'Profile' }
   ];
 

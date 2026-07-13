@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useAuth } from '@/contexts/AuthContext.jsx';
 import { toast } from 'sonner';
+import yummyCafeLogo from '@/assets/yummycafe_logo.svg';
 
 const LoginPage = () => {
   const [email, setEmail] = useState('');
@@ -57,11 +58,8 @@ const LoginPage = () => {
           </div>
 
           {/* Top Logo */}
-          <div className="relative z-10 flex items-center space-x-3">
-            <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg">
-              <span className="text-white font-bold text-xl">C</span>
-            </div>
-            <span className="font-bold text-2xl text-white tracking-tight">Cyngatha Fresh</span>
+          <div className="relative z-10">
+            <img src={yummyCafeLogo} alt="Yummy Cafe" className="h-14 w-auto" />
           </div>
 
           {/* Middle Content - Hidden on very small screens to save space */}
